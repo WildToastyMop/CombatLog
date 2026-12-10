@@ -27,6 +27,7 @@ public class ForgeEventSubscriber {
 	@SubscribeEvent
 	public static void onStart(ServerStartedEvent event) {
 		CombatConfig.load();
+		CombatTicks.setTickRate(event.getServer());
 	}
 	@SubscribeEvent
 	public static void onTick(TickEvent.ServerTickEvent event){

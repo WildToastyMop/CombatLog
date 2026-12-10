@@ -17,14 +17,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.level.ServerPlayer;
+import static me.toastymop.combatlog.CombatTicks.tickRate;
 //? if >1.21.10
 import net.minecraft.server.permissions.PermissionSet;
-
 
 import java.util.List;
 
 public class CombatCheck {
-    public static Integer tickRate = 0;
     public static void CheckCombat(Entity entity, float dmg) {
         LivingEntity target = (LivingEntity) entity;
         if (target instanceof Player) {
@@ -45,11 +44,6 @@ public class CombatCheck {
     }
     public static void setCombat(Player target, Player attacker, float dmg) {
 		MinecraftServer server = target.level().getServer();
-        //? if >=1.21.1 {
-		tickRate = (int) server.tickRateManager().tickrate();
-        //?} else {
-        /*tickRate = 20;
-        *///?}
         TagData.setTagTime((IEntityDataSaver) target);
         TagData.setTagTime((IEntityDataSaver) attacker);
         TagData.updateAttacker(target, attacker, dmg);
@@ -94,11 +88,6 @@ public class CombatCheck {
 
     public static void setCombat(Player target) {
 		MinecraftServer server = target.level().getServer();
-        //? if >=1.21.1 {
-		tickRate = (int) server.tickRateManager().tickrate();
-        //?} else {
-        /*tickRate = 20;
-        *///?}
         TagData.setTagTime((IEntityDataSaver) target);
         if (!CombatConfig.Config.disabledItems.isEmpty()){
             setCooldowns(CombatConfig.Config.disabledItems, target);
@@ -126,7 +115,7 @@ public class CombatCheck {
     }
 
     public static void setCooldowns(List<Item> list, Player target, Player attacker){
-        int duration = CombatConfig.Config.combatTime * 20;
+        int duration = CombatConfig.Config.combatTime * tickRate;
         for (int i = 0, size = list.size(); i < size; i++) {
             Item item = list.get(i);
             ItemStack stack = item != null ? new ItemStack(item) : ItemStack.EMPTY;
@@ -142,7 +131,7 @@ public class CombatCheck {
     }
 
     public static void setCooldowns(List<Item> list, Player target){
-        int duration = CombatConfig.Config.combatTime * 20;
+        int duration = CombatConfig.Config.combatTime * tickRate;
         for (int i = 0, size = list.size(); i < size; i++) {
             Item item = list.get(i);
             ItemStack stack = item != null ? new ItemStack(item) : ItemStack.EMPTY;

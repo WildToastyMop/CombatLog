@@ -41,6 +41,7 @@ public class CombatCommands {
         combatlog.then(Commands.literal("reload").requires(CombatCommands::allowed)
                 .executes(context -> {
                     CombatConfig.load();
+                    CombatTicks.setTickRate(context.getSource().getServer());
                     reply(context.getSource(), "CombatLog config reloaded!");
                     return 1;
                 }));

@@ -1,6 +1,7 @@
 package me.toastymop.combatlog.util;
 
 import me.toastymop.combatlog.CombatCheck;
+import me.toastymop.combatlog.CombatTicks;
 import me.toastymop.combatlog.config.CombatConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -23,7 +24,7 @@ public class TagData {
     }
     public static void setTagTime(IEntityDataSaver player) {
         CompoundTag nbt = player.getPersistentData();
-        nbt.putInt("combatTime", (int) (CombatConfig.Config.combatTime * CombatCheck.tickRate));
+        nbt.putInt("combatTime", (int) (CombatConfig.Config.combatTime * CombatTicks.tickRate));
         nbt.putBoolean("inCombat", true);
     }
 
@@ -55,7 +56,7 @@ public class TagData {
     //? if >1.21.5 {
     public static void addAttacker(Player player, Player attacker, float dmg) {
         CompoundTag nbt = ((IEntityDataSaver)player).getPersistentData();
-        
+
         ListTag attackersList = nbt.getListOrEmpty("attackerHistory");
 
         CompoundTag attackerData = new CompoundTag();
@@ -115,7 +116,7 @@ public class TagData {
      //?} else {
     /*public static void addAttacker(Player player, Player attacker, float dmg) {
         CompoundTag nbt = ((IEntityDataSaver)player).getPersistentData();
-        
+
         ListTag attackersList = nbt.getList("attackerHistory", 10);
 
         CompoundTag attackerData = new CompoundTag();

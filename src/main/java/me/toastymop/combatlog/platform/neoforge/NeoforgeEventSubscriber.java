@@ -29,6 +29,7 @@ public class NeoforgeEventSubscriber {
 	@SubscribeEvent
     public static void onStart(ServerStartedEvent event) {
         CombatConfig.load();
+        CombatTicks.setTickRate(event.getServer());
     }
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {

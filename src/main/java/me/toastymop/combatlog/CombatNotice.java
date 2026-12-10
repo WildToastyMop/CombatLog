@@ -21,6 +21,8 @@ import net.minecraft.resources.Identifier;
 *///?}
 
 import me.toastymop.combatlog.config.CombatConfig;
+
+import static me.toastymop.combatlog.CombatTicks.tickRate;
 import static me.toastymop.combatlog.config.CombatConfig.Config.combatTime;
 import static me.toastymop.combatlog.config.CombatConfig.Config.noticeType;
 
@@ -35,7 +37,7 @@ public class CombatNotice {
 		//Identifier bossID = Identifier.tryBuild("combatlog", player.getUUID().toString());
 		if (!endCombat && CombatConfig.Config.combatNotice) {
 			String message = CombatConfig.Config.inCombat
-					.replace("{timeLeft}", String.valueOf(tagTime / CombatCheck.tickRate));
+					.replace("{timeLeft}", String.valueOf(tagTime / tickRate));
 			//? if >=1.19 {
 			MutableComponent inCombat = Component.literal(message);
 			//?} else {
@@ -58,7 +60,7 @@ public class CombatNotice {
 				}
 				event.addPlayer((ServerPlayer) player);
 				event.setName(inCombat);
-				event.setProgress((float) (tagTime / CombatCheck.tickRate) / combatTime);
+				event.setProgress((float) (tagTime / tickRate) / combatTime);
 			}
 		}
 
@@ -83,7 +85,7 @@ public class CombatNotice {
 					return;
 				}
 				event.setName(outCombat);
-				event.setProgress((float) (tagTime / CombatCheck.tickRate) / combatTime);
+				event.setProgress((float) (tagTime / tickRate) / combatTime);
 				event.setColor(BossEvent.BossBarColor.GREEN);
 				Timer timer = new Timer("BossTimer", true);
 				timer.schedule(new TimerTask() {

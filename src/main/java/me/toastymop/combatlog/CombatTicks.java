@@ -13,6 +13,14 @@ import java.util.List;
 import static me.toastymop.combatlog.CombatNotice.displayNotice;
 
 public class CombatTicks {
+	public static Integer tickRate = 20;
+
+	public static void setTickRate(MinecraftServer server) {
+		//? if >=1.21.1 {
+		tickRate = (int) server.tickRateManager().tickrate();
+		//?}
+	}
+
     public static void CombatTick(MinecraftServer server) {
         List<ServerPlayer> players = server.getPlayerList().getPlayers();
         for (int p = 0, pCount = players.size(); p < pCount; p++) {
@@ -23,7 +31,7 @@ public class CombatTicks {
 
             int tagTime = TagData.getTagTime(data);
 
-			if (tagTime % 20 == 0) {
+			if (tagTime % tickRate == 0) {
 				CompoundTag persistentData = (data).getPersistentData();
 				//? if >1.21.5 {
 				ListTag attackers = persistentData.getListOrEmpty("attackerHistory");

@@ -6,6 +6,7 @@ import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import me.toastymop.combatlog.config.CombatConfig;
 import me.toastymop.combatlog.CombatCommands;
 import me.toastymop.combatlog.CombatNotice;
+import me.toastymop.combatlog.CombatTicks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -24,6 +25,7 @@ public class FabricEntrypoint implements ModInitializer {
 		CombatConfig.load();
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
 			CombatConfig.load();
+			CombatTicks.setTickRate(server);
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			CombatNotice.destroyBossBar(handler.player);
